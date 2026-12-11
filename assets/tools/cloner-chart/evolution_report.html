@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>Motion Cloner Evolution Report — demo_chart</title>
+<style>
+  body { margin:0; padding:32px; background:#0A0D14; color:#EEF2FF; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
+  .wrap { max-width:1320px; margin:0 auto; }
+  h1 { margin:0 0 8px; font-size:28px; }
+  .meta { color:#94A3B8; margin-bottom:24px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:28px; }
+  .panel { background:#121723; border:1px solid #232B3E; border-radius:14px; padding:20px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:10px 8px; border-bottom:1px solid #1F2738; text-align:left; }
+  th { color:#94A3B8; font-weight:600; }
+  .badge { background:#FF4F9A; color:#fff; font-size:11px; padding:2px 7px; border-radius:99px; font-weight:700; margin-left:6px; }
+  .card { background:#121723; border:1px solid #232B3E; border-radius:14px; padding:18px; margin-bottom:22px; }
+  .card h3 { margin:0 0 6px; }
+  .note { color:#A5B4CF; margin:0 0 12px; font-size:14px; }
+  img { width:100%; border-radius:10px; border:1px solid #222A3D; }
+  @media (max-width:960px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Motion Cloner · 自动视觉进化报告</h1>
+  <div class="meta">
+    Job: <strong>demo_chart</strong> ·
+    Resolution: 1920×1080 @ 30fps ·
+    Frames: 142 (4.736s) ·
+    Best: <strong>Round 06 (79.89/100)</strong>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <h2 style="margin-top:0;font-size:17px;">视觉拟合得分曲线</h2>
+      <svg viewBox="0 0 760 220" width="100%" style="max-width:760px;background:#111520;border-radius:12px;border:1px solid #232A3B;"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF4F9A" stop-opacity="0.32"/><stop offset="100%" stop-color="#FF4F9A" stop-opacity="0.02"/></linearGradient></defs><line x1="52" y1="186.0" x2="736" y2="186.0" stroke="#2A3142" stroke-dasharray="4 4"/><text x="44" y="190.0" fill="#8B96B0" font-size="11" text-anchor="end">0</text><line x1="52" y1="145.0" x2="736" y2="145.0" stroke="#2A3142" stroke-dasharray="4 4"/><text x="44" y="149.0" fill="#8B96B0" font-size="11" text-anchor="end">25</text><line x1="52" y1="104.0" x2="736" y2="104.0" stroke="#2A3142" stroke-dasharray="4 4"/><text x="44" y="108.0" fill="#8B96B0" font-size="11" text-anchor="end">50</text><line x1="52" y1="63.0" x2="736" y2="63.0" stroke="#2A3142" stroke-dasharray="4 4"/><text x="44" y="67.0" fill="#8B96B0" font-size="11" text-anchor="end">75</text><line x1="52" y1="22.0" x2="736" y2="22.0" stroke="#2A3142" stroke-dasharray="4 4"/><text x="44" y="26.0" fill="#8B96B0" font-size="11" text-anchor="end">100</text><polygon points="52.0,186.0 52.0,82.5 188.8,78.2 325.6,72.0 462.4,59.4 599.2,59.6 736.0,55.0 736.0,186.0" fill="url(#g)"/><polyline points="52.0,82.5 188.8,78.2 325.6,72.0 462.4,59.4 599.2,59.6 736.0,55.0" fill="none" stroke="#FF4F9A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52.0" cy="82.5" r="5.5" fill="#FF4F9A" stroke="#0F1219" stroke-width="2"/><text x="52.0" y="72.5" fill="#F4F7FF" font-size="12" font-weight="700" text-anchor="middle">63.1</text><text x="52.0" y="210" fill="#A7B2CC" font-size="11" text-anchor="middle">R01</text><circle cx="188.8" cy="78.2" r="5.5" fill="#FF4F9A" stroke="#0F1219" stroke-width="2"/><text x="188.8" y="68.2" fill="#F4F7FF" font-size="12" font-weight="700" text-anchor="middle">65.7</text><text x="188.8" y="210" fill="#A7B2CC" font-size="11" text-anchor="middle">R02</text><circle cx="325.6" cy="72.0" r="5.5" fill="#FF4F9A" stroke="#0F1219" stroke-width="2"/><text x="325.6" y="62.0" fill="#F4F7FF" font-size="12" font-weight="700" text-anchor="middle">69.5</text><text x="325.6" y="210" fill="#A7B2CC" font-size="11" text-anchor="middle">R03</text><circle cx="462.4" cy="59.4" r="5.5" fill="#FF4F9A" stroke="#0F1219" stroke-width="2"/><text x="462.4" y="49.4" fill="#F4F7FF" font-size="12" font-weight="700" text-anchor="middle">77.2</text><text x="462.4" y="210" fill="#A7B2CC" font-size="11" text-anchor="middle">R04</text><circle cx="599.2" cy="59.6" r="5.5" fill="#FF4F9A" stroke="#0F1219" stroke-width="2"/><text x="599.2" y="49.6" fill="#F4F7FF" font-size="12" font-weight="700" text-anchor="middle">77.1</text><text x="599.2" y="210" fill="#A7B2CC" font-size="11" text-anchor="middle">R05</text><circle cx="736.0" cy="55.0" r="5.5" fill="#FF4F9A" stroke="#0F1219" stroke-width="2"/><text x="736.0" y="45.0" fill="#F4F7FF" font-size="12" font-weight="700" text-anchor="middle">79.9</text><text x="736.0" y="210" fill="#A7B2CC" font-size="11" text-anchor="middle">R06</text></svg>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0;font-size:17px;">各轮五维子指标</h2>
+      <table>
+        <thead><tr><th>轮次</th><th>总分</th><th>SSIM</th><th>前景</th><th>边缘</th><th>色彩</th><th>时序</th><th>迭代改动</th></tr></thead>
+        <tbody><tr><td>R01 </td><td><strong>63.13</strong></td><td>89.9</td><td>37.7</td><td>14.7</td><td>99.7</td><td>87.9</td><td>R1: 初始双阶段曲线绘制+缩放揭示卡片结构</td></tr><tr><td>R02 </td><td><strong>65.72</strong></td><td>90.6</td><td>44.4</td><td>18.0</td><td>99.7</td><td>88.1</td><td>R2: 修正卡片/图表坐标对齐、Phase1跟随运镜与KPI缓动计数</td></tr><tr><td>R03 </td><td><strong>69.52</strong></td><td>90.6</td><td>46.1</td><td>33.3</td><td>99.7</td><td>91.6</td><td>R3: 纵轴范围自适应映射、S曲线回拉缩放、Phase1精确偏移与字距微调</td></tr><tr><td>R04 </td><td><strong>77.18</strong></td><td>93.2</td><td>58.0</td><td>53.8</td><td>99.8</td><td>89.7</td><td>R4: 精准校准Phase1坐标与绘完时间、f81居中回拉与KPI字距高度</td></tr><tr><td>R05 </td><td><strong>77.08</strong></td><td>92.8</td><td>57.5</td><td>56.2</td><td>99.8</td><td>86.4</td><td>R5: 连续拉远缩放(1.56x→1.00x)+精准平移轨迹+几何字体宽度对齐</td></tr><tr><td>R06 <span class="badge">BEST</span></td><td><strong>79.89</strong></td><td>93.2</td><td>62.9</td><td>62.5</td><td>99.8</td><td>87.2</td><td>R6: 融合R4/R5最优参数，精准对齐f0008/f0027光点与f0081回拉中位</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <h2 style="font-size:20px;margin-bottom:14px;">逐轮三联对照图（原片 10%网格 | 复刻片 10%网格 | 差分热力图）</h2>
+  <div class="card"><h3>Round 01 — Score 63.13/100 </h3><p class="note">R1: 初始双阶段曲线绘制+缩放揭示卡片结构</p><img src="../rounds/r01/compare_sheet.jpg" alt="Round 01 comparison"/></div><div class="card"><h3>Round 02 — Score 65.72/100 </h3><p class="note">R2: 修正卡片/图表坐标对齐、Phase1跟随运镜与KPI缓动计数</p><img src="../rounds/r02/compare_sheet.jpg" alt="Round 02 comparison"/></div><div class="card"><h3>Round 03 — Score 69.52/100 </h3><p class="note">R3: 纵轴范围自适应映射、S曲线回拉缩放、Phase1精确偏移与字距微调</p><img src="../rounds/r03/compare_sheet.jpg" alt="Round 03 comparison"/></div><div class="card"><h3>Round 04 — Score 77.18/100 </h3><p class="note">R4: 精准校准Phase1坐标与绘完时间、f81居中回拉与KPI字距高度</p><img src="../rounds/r04/compare_sheet.jpg" alt="Round 04 comparison"/></div><div class="card"><h3>Round 05 — Score 77.08/100 </h3><p class="note">R5: 连续拉远缩放(1.56x→1.00x)+精准平移轨迹+几何字体宽度对齐</p><img src="../rounds/r05/compare_sheet.jpg" alt="Round 05 comparison"/></div><div class="card"><h3>Round 06 — Score 79.89/100 <span class="badge">BEST</span></h3><p class="note">R6: 融合R4/R5最优参数，精准对齐f0008/f0027光点与f0081回拉中位</p><img src="../rounds/r06/compare_sheet.jpg" alt="Round 06 comparison"/></div>
+</div>
+</body>
+</html>

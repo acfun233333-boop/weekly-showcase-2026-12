@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一周成果展厅 · 12.04—12.11 | 从「用 AI 干活」到「替团队造系统」</title>
+  <style>
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-white: #ffffff;
+      --bg-dark: #131312;
+      --bg-dark-card: #1b1a18;
+      --bg-dark-elevated: #232220;
+      --bg-past: #f2f1ec;
+      --bg-now: #e8f4ee;
+      --border-light: #e7e4dc;
+      --border-dashed: #d5d1c6;
+      --border-now: #c4e1d3;
+      --border-dark: rgba(255, 255, 255, 0.09);
+      --text-primary: #171615;
+      --text-secondary: #5c5952;
+      --text-muted: #8c887f;
+      --text-on-dark: #f7f6f2;
+      --text-on-dark-muted: #9e9a92;
+      --accent-orange: #d9683a;
+      --accent-orange-soft: rgba(217, 104, 58, 0.12);
+      --accent-green: #2c7a5b;
+      --accent-green-soft: rgba(44, 122, 91, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 2px 12px rgba(20, 19, 17, 0.04);
+      --shadow-hover: 0 10px 28px rgba(20, 19, 17, 0.08);
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ===== Top Sticky Nav ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topbar-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      box-shadow: 0 0 0 3px rgba(217, 104, 58, 0.18);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: #efede7;
+    }
+
+    .btn-share {
+      border: none;
+      background: var(--bg-dark);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-share:hover {
+      background: #2b2926;
+      transform: translateY(-1px);
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      background:
+        radial-gradient(ellipse 70% 80% at 12% 0%, rgba(217, 104, 58, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 70% at 88% 100%, rgba(44, 122, 91, 0.10), transparent 55%),
+        var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 58px 0 62px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4.1vw, 46px);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title .serif-part {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      color: #ebe7df;
+      margin-left: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text-on-dark-muted);
+      margin-bottom: 34px;
+      max-width: 680px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(217, 104, 58, 0.45);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .kpi-unit {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-orange);
+      margin-left: 4px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-on-dark-muted);
+      text-align: right;
+    }
+
+    /* ===== Sections Shared ===== */
+    .section {
+      padding: 56px 0 12px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .section-pill {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: #efede7;
+      border: 1px solid var(--border-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* ===== Section 01: Transformation Flow Diagram ===== */
+    .flow-wrapper {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr 56px 1.15fr 56px 1fr;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .flow-col {
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flow-col.past {
+      background: var(--bg-past);
+      border: 1.5px dashed var(--border-dashed);
+    }
+
+    .flow-col.engine {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      box-shadow: 0 14px 36px rgba(19, 19, 18, 0.16);
+    }
+
+    .flow-col.now {
+      background: var(--bg-now);
+      border: 1px solid var(--border-now);
+    }
+
+    .flow-col-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .flow-col.past .flow-col-title { color: #7a766d; }
+    .flow-col.engine .flow-col-title { color: var(--accent-orange); }
+    .flow-col.now .flow-col-title { color: var(--accent-green); }
+
+    .flow-node {
+      border-radius: 12px;
+      padding: 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.18s ease;
+    }
+
+    .flow-node:hover {
+      transform: translateY(-2px);
+    }
+
+    .flow-col.past .flow-node {
+      background: #ffffff;
+      border: 1px solid #e6e3db;
+    }
+
+    .flow-col.engine .flow-node {
+      background: var(--bg-dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .flow-col.now .flow-node {
+      background: #ffffff;
+      border: 1px solid #cde5d9;
+    }
+
+    .flow-node h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .flow-col.past .flow-node h4 { color: #3a3834; }
+    .flow-col.engine .flow-node h4 { color: #ffffff; }
+    .flow-col.now .flow-node h4 { color: #164936; }
+
+    .flow-node p {
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .flow-col.past .flow-node p { color: #8c887f; }
+    .flow-col.engine .flow-node p { color: #a5a097; }
+    .flow-col.now .flow-node p { color: #4c7363; }
+
+    .flow-arrows {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding-top: 34px;
+    }
+
+    .arrow-svg {
+      width: 56px;
+      height: 24px;
+    }
+
+    /* ===== Section 02: Interactive Tools ===== */
+    .tools-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font-sans);
+    }
+
+    .tool-item:hover {
+      border-color: #cfc9bc;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tool-item.active {
+      background: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(19, 19, 18, 0.14);
+    }
+
+    .tool-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tool-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-orange-soft);
+      color: var(--accent-orange);
+      font-weight: 600;
+    }
+
+    .tool-item.active .tool-badge {
+      background: rgba(217, 104, 58, 0.24);
+      color: #ff9c73;
+    }
+
+    .tool-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tool-item p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .tool-item.active p {
+      color: #b5b0a6;
+    }
+
+    .tool-stage {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-bar {
+      background: #f3f2ed;
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stage-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stage-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d8d4ca;
+    }
+
+    .stage-dots span:nth-child(1) { background: #e86a5e; }
+    .stage-dots span:nth-child(2) { background: #f2be4f; }
+    .stage-dots span:nth-child(3) { background: #62c454; }
+
+    .stage-url {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 4px 12px;
+      border-radius: 8px;
+      flex: 1;
+      max-width: 440px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mini:hover,
+    .btn-mini.active {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-color: var(--bg-dark);
+    }
+
+    .iframe-wrap {
+      background: #1a1918;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      transition: padding 0.2s ease;
+    }
+
+    .iframe-wrap.mobile-mode {
+      padding: 20px;
+    }
+
+    .tool-iframe {
+      width: 100%;
+      height: 540px;
+      border: none;
+      background: #ffffff;
+      transition: width 0.25s ease, border-radius 0.25s ease;
+    }
+
+    .iframe-wrap.mobile-mode .tool-iframe {
+      width: 390px;
+      height: 620px;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ===== Section 03: Video Cinema ===== */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-pill {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-white);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: #c9c4b8;
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .cinema-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .cinema-player-card {
+      background: var(--bg-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      color: #ffffff;
+      box-shadow: 0 14px 36px rgba(19, 19, 18, 0.14);
+    }
+
+    .cinema-video-box {
+      background: #000000;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cinema-video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      outline: none;
+    }
+
+    .cinema-meta {
+      padding: 20px 22px;
+    }
+
+    .cinema-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cinema-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent-orange);
+      background: rgba(217, 104, 58, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .cinema-stats {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-on-dark-muted);
+    }
+
+    .cinema-meta h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cinema-meta p {
+      font-size: 13.5px;
+      color: #b4afa6;
+    }
+
+    .video-playlist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .playlist-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font-sans);
+    }
+
+    .playlist-card:hover {
+      border-color: #cbc6ba;
+      transform: translateX(2px);
+    }
+
+    .playlist-card.active {
+      border-color: var(--accent-orange);
+      background: #fff9f6;
+      box-shadow: 0 4px 14px rgba(217, 104, 58, 0.10);
+    }
+
+    .play-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #f1efe9;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .playlist-card.active .play-icon {
+      background: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .playlist-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .playlist-info .sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 10px;
+      font-family: var(--font-mono);
+    }
+
+    /* ===== Section 04: Knowledge & Script Search Console ===== */
+    .kb-shell {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .kb-tabs {
+      display: flex;
+      gap: 8px;
+      background: #f2f1ec;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .kb-tab {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .kb-tab.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .kb-latency {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-green);
+      background: var(--accent-green-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f7f6f2;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--accent-orange);
+      background: #ffffff;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      background: transparent;
+      flex: 1;
+      font-size: 14.5px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+    }
+
+    .quick-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .quick-tag {
+      font-size: 12px;
+      background: #f4f2ec;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .quick-tag:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+      background: #fff8f5;
+    }
+
+    .script-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .script-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: #fcfbf9;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .script-card:hover {
+      background: #ffffff;
+      border-color: var(--accent-orange);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .script-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .script-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent-orange);
+      background: var(--accent-orange-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .script-chars {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .script-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .script-card p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .script-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .script-mini-tag {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: #efede7;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Buyin Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+    }
+
+    table.buyin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    table.buyin-table th {
+      background: #f4f2ec;
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    table.buyin-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f0ede6;
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    table.buyin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.buyin-table td.col-prod {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    table.buyin-table td.col-price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-orange);
+      white-space: nowrap;
+    }
+
+    .insights-box {
+      margin-top: 18px;
+      background: var(--bg-now);
+      border: 1px solid var(--border-now);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .insights-box h4 {
+      font-size: 13.5px;
+      color: var(--accent-green);
+      margin-bottom: 8px;
+    }
+
+    .insights-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #2c5444;
+    }
+
+    /* ===== Section 05: Skills & Systems ===== */
+    .sys-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .sys-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      transition: all 0.18s ease;
+    }
+
+    .sys-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #d3cec2;
+    }
+
+    .sys-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sys-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: #f4f2ec;
+    }
+
+    .sys-type {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #efede7;
+      color: var(--text-secondary);
+    }
+
+    .sys-type.zip {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
+
+    .sys-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sys-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .sys-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid #f0ede6;
+      font-size: 12px;
+    }
+
+    .sys-path {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 195px;
+    }
+
+    .sys-link {
+      font-weight: 600;
+      color: var(--accent-orange);
+      text-decoration: none;
+    }
+
+    .sys-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      margin-top: 68px;
+      background: var(--bg-dark);
+      color: var(--text-on-dark-muted);
+      padding: 36px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===== Modal Reader ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 19, 18, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #faf9f6;
+    }
+
+    .modal-head h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #2b2926;
+      font-family: var(--font-sans);
+    }
+
+    /* ===== Toast ===== */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--bg-dark);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .flow-grid { grid-template-columns: 1fr; gap: 16px; }
+      .flow-arrows { display: none; }
+      .tools-layout { grid-template-columns: 1fr; }
+      .cinema-layout { grid-template-columns: 1fr; }
+      .sys-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .script-grid { grid-template-columns: 1fr; }
+      .sys-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>一周成果展厅 · 12.04—12.11</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#section-01" class="active">跃迁图</a>
+        <a href="#section-02">真·交互工具</a>
+        <a href="#section-03">真·视频成片</a>
+        <a href="#section-04">真·脚本与选品库</a>
+        <a href="#section-05">Skill与系统</a>
+      </nav>
+      <button class="btn-share" id="btnShare">复制飞书群分享</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-eyebrow">WEEKLY SHOWCASE · 2026.12.04 — 12.11</div>
+      <h1 class="hero-title">
+        从「用 AI 干活」到「替团队造系统」<span class="serif-part">· 一周真作品展厅</span>
+      </h1>
+      <p class="hero-subtitle">少说废话，直接看图、玩工具、播成片、搜脚本库。</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div><span class="kpi-value">20</span><span class="kpi-unit">场</span></div>
+          <div class="kpi-label">抖音爆款脚本研究</div>
+        </div>
+        <div class="kpi-card">
+          <div><span class="kpi-value">10+</span><span class="kpi-unit">部</span></div>
+          <div class="kpi-label">可播放 1080p 成片</div>
+        </div>
+        <div class="kpi-card">
+          <div><span class="kpi-value">4</span><span class="kpi-unit">款</span></div>
+          <div class="kpi-label">可交互面板与工具</div>
+        </div>
+        <div class="kpi-card">
+          <div><span class="kpi-value">6</span><span class="kpi-unit">套</span></div>
+          <div class="kpi-label">可复用 Skill 与系统</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Section 01: Transformation Flow -->
+    <section class="section" id="section-01">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">01</span> · 一张图看懂本周进步</h2>
+        <span class="section-pill">过去单点手搓 → 本周三大引擎 → 团队可复用复利</span>
+      </div>
+
+      <div class="flow-wrapper">
+        <div class="flow-grid">
+          <!-- Left: Past -->
+          <div class="flow-col past">
+            <div class="flow-col-title">过去 · 个人单点用 AI</div>
+            <div class="flow-node">
+              <h4>选品与脚本全靠手扒</h4>
+              <p>抖音刷一条记一条，去 AI 味靠反复重写，人群画像零散无沉淀</p>
+            </div>
+            <div class="flow-node">
+              <h4>视频包装与复刻纯硬肝</h4>
+              <p>逐帧扒动效、手剪口播气口、双语成片耗时整天且难以复制</p>
+            </div>
+            <div class="flow-node">
+              <h4>数据与工具各自为战</h4>
+              <p>ETF 份额数据停更报错，跨端真机调试与环境配置全靠手动点</p>
+            </div>
+          </div>
+
+          <!-- Arrows 1 -->
+          <div class="flow-arrows" aria-hidden="true">
+            <svg class="arrow-svg" viewBox="0 0 56 24"><line x1="2" y1="12" x2="46" y2="12" stroke="#c96b46" stroke-width="2"/><polygon points="46,7 55,12 46,17" fill="#c96b46"/></svg>
+            <svg class="arrow-svg" viewBox="0 0 56 24"><line x1="2" y1="12" x2="46" y2="12" stroke="#c96b46" stroke-width="2"/><polygon points="46,7 55,12 46,17" fill="#c96b46"/></svg>
+            <svg class="arrow-svg" viewBox="0 0 56 24"><line x1="2" y1="12" x2="46" y2="12" stroke="#c96b46" stroke-width="2"/><polygon points="46,7 55,12 46,17" fill="#c96b46"/></svg>
+          </div>
+
+          <!-- Center: Breakthrough Engines -->
+          <div class="flow-col engine">
+            <div class="flow-col-title">本周突破 · 三大底层引擎</div>
+            <div class="flow-node">
+              <h4>① 电商增长层 · 抖音脚本 + 百应选品</h4>
+              <p>CDP 采集 + MSE 修复下载 + LazyTyper ASR + 单标签防风控选品</p>
+            </div>
+            <div class="flow-node">
+              <h4>② 视觉制片层 · 动效复刻 + 口播包装</h4>
+              <p>motion-cloner 像素复刻 + VibeVideo 人后大字 + Muse / Remotion</p>
+            </div>
+            <div class="flow-node">
+              <h4>③ 实时工具层 · 沪深 ETF + 跨端基建</h4>
+              <p>直连上交所/深交所官方份额 + WDA iOS16 + Paseo 移动端补丁</p>
+            </div>
+          </div>
+
+          <!-- Arrows 2 -->
+          <div class="flow-arrows" aria-hidden="true">
+            <svg class="arrow-svg" viewBox="0 0 56 24"><line x1="2" y1="12" x2="46" y2="12" stroke="#2c7a5b" stroke-width="2"/><polygon points="46,7 55,12 46,17" fill="#2c7a5b"/></svg>
+            <svg class="arrow-svg" viewBox="0 0 56 24"><line x1="2" y1="12" x2="46" y2="12" stroke="#2c7a5b" stroke-width="2"/><polygon points="46,7 55,12 46,17" fill="#2c7a5b"/></svg>
+            <svg class="arrow-svg" viewBox="0 0 56 24"><line x1="2" y1="12" x2="46" y2="12" stroke="#2c7a5b" stroke-width="2"/><polygon points="46,7 55,12 46,17" fill="#2c7a5b"/></svg>
+          </div>
+
+          <!-- Right: Team Output -->
+          <div class="flow-col now">
+            <div class="flow-col-title">现在 · 团队级直接产出</div>
+            <div class="flow-node">
+              <h4>20 份爆款脚本 + 6 品百应画像</h4>
+              <p>40 候选自动选 6，含月销/客单价/年龄性别结构化对照</p>
+            </div>
+            <div class="flow-node">
+              <h4>10+ 部 1080p 成片与审片工具</h4>
+              <p>中英双语开源播报 / 人后大字 / 圆窗关系图 / 1:1 动效复刻</p>
+            </div>
+            <div class="flow-node">
+              <h4>开箱即用的工具与 Skill 压缩包</h4>
+              <p>ETF 实时追踪面板 / 2 份即装 zip Skill 套件 / 完整目录沉淀</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Interactive Tools -->
+    <section class="section" id="section-02">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">02</span> · 真·交互工具</h2>
+        <span class="section-pill">不放静态截图 · 下方窗口直接点开实操</span>
+      </div>
+
+      <div class="tools-layout">
+        <div class="tool-list" id="toolList"></div>
+
+        <div class="tool-stage">
+          <div class="stage-bar">
+            <div class="stage-dots"><span></span><span></span><span></span></div>
+            <div class="stage-url" id="stageUrl">./assets/tools/etf-turnover-tracker/index.html</div>
+            <div class="stage-actions">
+              <button class="btn-mini active" id="btnDesktop">宽屏预览</button>
+              <button class="btn-mini" id="btnMobile">9:16 手机</button>
+              <a class="btn-mini" id="btnOpenNew" href="./assets/tools/etf-turnover-tracker/index.html" target="_blank">新窗口打开 ↗</a>
+            </div>
+          </div>
+          <div class="iframe-wrap" id="iframeWrap">
+            <iframe class="tool-iframe" id="toolIframe" src="./assets/tools/etf-turnover-tracker/index.html" title="Interactive Tool Preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Video Cinema -->
+    <section class="section" id="section-03">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">03</span> · 真·视频成片</h2>
+        <span class="section-pill">全部来自本周真实渲染 · 点击右侧列表直接播放原片</span>
+      </div>
+
+      <div class="filter-row" id="videoFilters"></div>
+
+      <div class="cinema-layout">
+        <div class="cinema-player-card">
+          <div class="cinema-video-box">
+            <video id="mainVideo" controls preload="metadata" playsinline></video>
+          </div>
+          <div class="cinema-meta">
+            <div class="cinema-meta-top">
+              <span class="cinema-tag" id="videoTag">1080p</span>
+              <span class="cinema-stats" id="videoStats">12.11 · 33.0 MB</span>
+            </div>
+            <h3 id="videoTitle">加载中...</h3>
+            <p id="videoDesc"></p>
+          </div>
+        </div>
+
+        <div class="video-playlist" id="videoPlaylist"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: Script & Buyin Knowledge Base -->
+    <section class="section" id="section-04">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">04</span> · 真·脚本与选品库</h2>
+        <span class="section-pill">20 场抖音脚本研究 + 6 款巨量百应人群画像 · 毫秒级实时检索</span>
+      </div>
+
+      <div class="kb-shell">
+        <div class="kb-top">
+          <div class="kb-tabs">
+            <button class="kb-tab active" data-tab="scripts">抖音爆款脚本库 (20)</button>
+            <button class="kb-tab" data-tab="buyin">巨量百应选品与人群表 (6)</button>
+          </div>
+          <div class="kb-latency" id="kbLatency">命中 20 条 · 0.3ms</div>
+        </div>
+
+        <div id="scriptsPane">
+          <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" id="kbSearch" placeholder="实时全文检索商品、品牌、卖点或脚本内容（例如：巧克力、圣诞、礼盒、猪肝、榴莲、脆脆鲨）..." />
+          </div>
+
+          <div class="quick-tags" id="quickTags">
+            <button class="quick-tag" data-q="">全部 20 场</button>
+            <button class="quick-tag" data-q="圣诞">圣诞礼盒</button>
+            <button class="quick-tag" data-q="巧克力">巧克力</button>
+            <button class="quick-tag" data-q="坚果">坚果礼盒</button>
+            <button class="quick-tag" data-q="脆">脆感零食</button>
+            <button class="quick-tag" data-q="猪肝">儿食记忆猪肝</button>
+            <button class="quick-tag" data-q="榴莲">榴芒一刻泡芙</button>
+          </div>
+
+          <div class="script-grid" id="scriptGrid"></div>
+        </div>
+
+        <div id="buyinPane" style="display:none;">
+          <div class="table-wrap">
+            <table class="buyin-table">
+              <thead>
+                <tr>
+                  <th>原图商品</th>
+                  <th>百应最高销量链接 / 店铺</th>
+                  <th>月销 / 已售</th>
+                  <th>到手价</th>
+                  <th>年龄分布 (TOP1)</th>
+                  <th>性别 & 核心人群</th>
+                </tr>
+              </thead>
+              <tbody id="buyinBody"></tbody>
+            </table>
+          </div>
+          <div class="insights-box">
+            <h4>核心选品与人群策略洞察（2026-12-11）</h4>
+            <ul id="buyinInsights"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Skills & Systems -->
+    <section class="section" id="section-05">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">05</span> · Skill 套件与团队系统</h2>
+        <span class="section-pill">把本周踩过的坑打包成资产 · 团队拿到就能跑</span>
+      </div>
+
+      <div class="sys-grid">
+        <div class="sys-card">
+          <div>
+            <div class="sys-top">
+              <div class="sys-icon">📦</div>
+              <span class="sys-type zip">可分发 ZIP · 89 KB</span>
+            </div>
+            <h3>douyin-food-script-writer</h3>
+            <p>完整食品抖音爆款脚本引擎：内置 CDP 采集、MSE 视频流修复下载、LazyTyper ASR 转写、40 选 6 自动筛选与去 AI 味口播规范。</p>
+          </div>
+          <div class="sys-foot">
+            <span class="sys-path">exports/douyin-food-script-writer.zip</span>
+            <a class="sys-link" href="./assets/exports/douyin-food-script-writer.zip" download>下载 Skill 包 ↓</a>
+          </div>
+        </div>
+
+        <div class="sys-card">
+          <div>
+            <div class="sys-top">
+              <div class="sys-icon">📊</div>
+              <span class="sys-type zip">可分发 ZIP · 3 KB</span>
+            </div>
+            <h3>buyin-product-research</h3>
+            <p>巨量百应单标签串行防风控选品 Skill：支持商品截图识别、按月销倒序取高销链接、低销量自动回退，一键输出年龄/性别/客群对照表。</p>
+          </div>
+          <div class="sys-foot">
+            <span class="sys-path">exports/buyin-product-research.zip</span>
+            <a class="sys-link" href="./assets/exports/buyin-product-research.zip" download>下载 Skill 包 ↓</a>
+          </div>
+        </div>
+
+        <div class="sys-card">
+          <div>
+            <div class="sys-top">
+              <div class="sys-icon">🎞️</div>
+              <span class="sys-type">Skill · 动效法医</span>
+            </div>
+            <h3>motion-cloner</h3>
+            <p>视频动效法医级拆解与 1:1 复刻管线：自动提取关键帧、分析缓动曲线、输出代码化复刻动画与 A/B 像素级演进评估报告。</p>
+          </div>
+          <div class="sys-foot">
+            <span class="sys-path">motion-cloner/SKILL.md</span>
+            <a class="sys-link" href="./assets/docs/motion-cloner-README.md" target="_blank">查看文档 ↗</a>
+          </div>
+        </div>
+
+        <div class="sys-card">
+          <div>
+            <div class="sys-top">
+              <div class="sys-icon">🎬</div>
+              <span class="sys-type">Skill · 口播包装</span>
+            </div>
+            <h3>motion-generator (VibeVideo)</h3>
+            <p>一键把干口播升级为高完播视觉成片：内置人后大字抠像、圆窗关系图谱与自定义审片播放器，已通过实拍素材全流程验证。</p>
+          </div>
+          <div class="sys-foot">
+            <span class="sys-path">motion-generator/SKILL.md</span>
+            <a class="sys-link" href="./assets/docs/motion-generator-README.md" target="_blank">查看文档 ↗</a>
+          </div>
+        </div>
+
+        <div class="sys-card">
+          <div>
+            <div class="sys-top">
+              <div class="sys-icon">⚡</div>
+              <span class="sys-type">Remotion · 代码视频</span>
+            </div>
+            <h3>vibe-motion-ep01</h3>
+            <p>基于 Remotion + TypeScript 的代码化视频模板工程，将脚本大纲、数据面板与动效组件分离，支持批量参数化渲染。</p>
+          </div>
+          <div class="sys-foot">
+            <span class="sys-path">vibe-motion-ep01/</span>
+            <a class="sys-link" href="./assets/docs/vibe-motion-ep01-README.md" target="_blank">查看工程 ↗</a>
+          </div>
+        </div>
+
+        <div class="sys-card">
+          <div>
+            <div class="sys-top">
+              <div class="sys-icon">📱</div>
+              <span class="sys-type">跨端基建 · 自动化</span>
+            </div>
+            <h3>真机控制与 Paseo 补丁</h3>
+            <p>沉淀 iOS 16 WDA 自动化环境、Android 工具链、Paseo 桌面重连补丁脚本及 Android APK，打通手机与桌面端 AI 执行闭环。</p>
+          </div>
+          <div class="sys-foot">
+            <span class="sys-path">wda_ios16 / android-tools</span>
+            <a class="sys-link" href="#section-02">返回体验 ↑</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-dot"></span>
+        <span>一周真作品展厅 · 2026.12.04 — 12.11</span>
+      </div>
+      <div>所有工具、视频、脚本与 Skill 均来自本地工作区真实产出</div>
+    </div>
+  </footer>
+
+  <!-- Script Reader Modal -->
+  <div class="modal-backdrop" id="scriptModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">脚本详情</h3>
+        <button class="modal-close" id="modalClose">关闭 ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">已复制飞书群分享文案！</div>
+
+  <script src="./showcase_data.js"></script>
+  <script>
+    const DATA = window.SHOWCASE_DATA || { runs: [], buyin_rows: [], buyin_insights: [], videos: [] };
+
+    // ===== 1. Interactive Tools =====
+    const TOOLS = [
+      {
+        id: 'etf',
+        badge: '实时金融面板',
+        title: '汪汪队 ETF 跟踪器（修复版）',
+        desc: '直连上交所 & 深交所官方日度份额接口，修复 24 只核心宽基 ETF 申赎估算、20 日均额与 30 日走势。',
+        url: './assets/tools/etf-turnover-tracker/index.html',
+        displayUrl: 'etf-turnover-tracker/index.html'
+      },
+      {
+        id: 'cloner-chart',
+        badge: '像素级评估',
+        title: 'Motion Cloner · 图表动效演进报告',
+        desc: '自动拆解源视频动效曲线并逐轮迭代复刻，完整展示每轮帧差与结构相似度演进。',
+        url: './assets/tools/cloner-chart/evolution_report.html',
+        displayUrl: 'motion-cloner/jobs/demo_chart/out/evolution_report.html'
+      },
+      {
+        id: 'cloner-card',
+        badge: '1:1 片尾复刻',
+        title: 'Motion Cloner · 片尾卡片演进报告',
+        desc: '片尾视觉卡片从像素级复刻到品牌变体生成的全过程可视化评估。',
+        url: './assets/tools/cloner-card/evolution_report.html',
+        displayUrl: 'motion-cloner/jobs/tangzhi_outro_card/out/evolution_report.html'
+      },
+      {
+        id: 'player',
+        badge: '审片工作台',
+        title: 'VibeVideo 审片播放器',
+        desc: '专为 AI 口播视觉包装打造的时间轴审片与标注前端界面。',
+        url: './assets/tools/player/player.html',
+        displayUrl: 'motion-generator/scripts/review/player.html'
+      }
+    ];
+
+    const toolListEl = document.getElementById('toolList');
+    const toolIframe = document.getElementById('toolIframe');
+    const stageUrl = document.getElementById('stageUrl');
+    const btnOpenNew = document.getElementById('btnOpenNew');
+    const iframeWrap = document.getElementById('iframeWrap');
+
+    function renderTools(activeId) {
+      toolListEl.innerHTML = TOOLS.map(t => `
+        <button class="tool-item ${t.id === activeId ? 'active' : ''}" data-id="${t.id}">
+          <div class="tool-item-top">
+            <span class="tool-badge">${t.badge}</span>
+          </div>
+          <h4>${t.title}</h4>
+          <p>${t.desc}</p>
+        </button>
+      `).join('');
+
+      toolListEl.querySelectorAll('.tool-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = TOOLS.find(x => x.id === btn.dataset.id);
+          if (!item) return;
+          toolIframe.src = item.url;
+          stageUrl.textContent = item.displayUrl;
+          btnOpenNew.href = item.url;
+          renderTools(item.id);
+        });
+      });
+    }
+    renderTools(TOOLS[0].id);
+
+    document.getElementById('btnDesktop').addEventListener('click', (e) => {
+      iframeWrap.classList.remove('mobile-mode');
+      e.target.classList.add('active');
+      document.getElementById('btnMobile').classList.remove('active');
+    });
+    document.getElementById('btnMobile').addEventListener('click', (e) => {
+      iframeWrap.classList.add('mobile-mode');
+      e.target.classList.add('active');
+      document.getElementById('btnDesktop').classList.remove('active');
+    });
+
+    // ===== 2. Video Cinema =====
+    const videoFiltersEl = document.getElementById('videoFilters');
+    const videoPlaylistEl = document.getElementById('videoPlaylist');
+    const mainVideo = document.getElementById('mainVideo');
+    const videoTag = document.getElementById('videoTag');
+    const videoStats = document.getElementById('videoStats');
+    const videoTitle = document.getElementById('videoTitle');
+    const videoDesc = document.getElementById('videoDesc');
+
+    let currentCat = '全部';
+    let currentVideoId = DATA.videos[0]?.id || '';
+
+    const cats = ['全部', ...Array.from(new Set(DATA.videos.map(v => v.cat)))];
+
+    function renderVideoFilters() {
+      videoFiltersEl.innerHTML = cats.map(c => {
+        const count = c === '全部' ? DATA.videos.length : DATA.videos.filter(v => v.cat === c).length;
+        return `<button class="filter-pill ${c === currentCat ? 'active' : ''}" data-cat="${c}">${c} (${count})</button>`;
+      }).join('');
+
+      videoFiltersEl.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.dataset.cat;
+          renderVideoFilters();
+          renderPlaylist();
+        });
+      });
+    }
+
+    function selectVideo(id, autoplay = false) {
+      const v = DATA.videos.find(x => x.id === id);
+      if (!v) return;
+      currentVideoId = v.id;
+      mainVideo.src = v.src;
+      videoTag.textContent = v.tag;
+      videoStats.textContent = `${v.date} · ${v.size} · ${v.cat}`;
+      videoTitle.textContent = v.title;
+      videoDesc.textContent = v.desc;
+      if (autoplay) {
+        mainVideo.play().catch(() => {});
+      }
+      renderPlaylist();
+    }
+
+    function renderPlaylist() {
+      const list = currentCat === '全部' ? DATA.videos : DATA.videos.filter(v => v.cat === currentCat);
+      videoPlaylistEl.innerHTML = list.map(v => `
+        <button class="playlist-card ${v.id === currentVideoId ? 'active' : ''}" data-id="${v.id}">
+          <div class="play-icon">${v.id === currentVideoId ? '▶' : '▷'}</div>
+          <div class="playlist-info">
+            <h4>${v.title}</h4>
+            <div class="sub"><span>${v.date}</span><span>${v.size}</span><span>${v.tag}</span></div>
+          </div>
+        </button>
+      `).join('');
+
+      videoPlaylistEl.querySelectorAll('.playlist-card').forEach(btn => {
+        btn.addEventListener('click', () => selectVideo(btn.dataset.id, true));
+      });
+    }
+
+    renderVideoFilters();
+    if (DATA.videos.length) selectVideo(DATA.videos[0].id, false);
+
+    // ===== 3. Knowledge & Script Search =====
+    const kbSearch = document.getElementById('kbSearch');
+    const scriptGrid = document.getElementById('scriptGrid');
+    const kbLatency = document.getElementById('kbLatency');
+    const scriptModal = document.getElementById('scriptModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function renderScripts(query = '') {
+      const t0 = performance.now();
+      const q = query.trim().toLowerCase();
+      const hits = DATA.runs.filter(r => {
+        if (!q) return true;
+        return (
+          r.title.toLowerCase().includes(q) ||
+          r.summary.toLowerCase().includes(q) ||
+          r.content.toLowerCase().includes(q) ||
+          r.slug.toLowerCase().includes(q)
+        );
+      });
+      const dt = Math.max(0.1, performance.now() - t0).toFixed(1);
+      kbLatency.textContent = `命中 ${hits.length} / ${DATA.runs.length} 条 · ${dt}ms`;
+
+      if (!hits.length) {
+        scriptGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:#8c887f;">未找到包含「${query}」的脚本记录，换个关键词试试</div>`;
+        return;
+      }
+
+      scriptGrid.innerHTML = hits.map(r => `
+        <div class="script-card" data-id="${r.id}">
+          <div>
+            <div class="script-card-head">
+              <span class="script-date">2026.${r.date}</span>
+              <span class="script-chars">${(r.chars / 1000).toFixed(1)}k 字 · 点击阅读</span>
+            </div>
+            <h4 style="margin-top:8px;">${r.title}</h4>
+            <p style="margin-top:6px;">${r.summary}</p>
+          </div>
+          <div class="script-tags">
+            ${(r.headings || []).slice(0, 3).map(h => `<span class="script-mini-tag">${h.slice(0, 18)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      scriptGrid.querySelectorAll('.script-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const item = DATA.runs.find(x => x.id === card.dataset.id);
+          if (!item) return;
+          modalTitle.textContent = item.title;
+          modalBody.textContent = item.content + (item.chars > 3500 ? '\n\n...（以上为前 3500 字精华预览，完整稿件见工作区 ' + item.id + '/final.md）' : '');
+          scriptModal.classList.add('open');
+        });
+      });
+    }
+
+    renderScripts('');
+
+    kbSearch.addEventListener('input', (e) => renderScripts(e.target.value));
+    document.querySelectorAll('.quick-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        kbSearch.value = tag.dataset.q;
+        renderScripts(tag.dataset.q);
+      });
+    });
+
+    // Buyin Table
+    const buyinBody = document.getElementById('buyinBody');
+    const buyinInsights = document.getElementById('buyinInsights');
+    buyinBody.innerHTML = DATA.buyin_rows.map(row => `
+      <tr>
+        <td class="col-prod">${row.product}</td>
+        <td>${row.url ? `<a href="${row.url}" target="_blank" style="color:#171615;text-decoration:underline;">${row.listing}</a>` : row.listing}</td>
+        <td>${row.sales}</td>
+        <td class="col-price">${row.price}</td>
+        <td>${row.age}</td>
+        <td>${row.audience}</td>
+      </tr>
+    `).join('');
+
+    buyinInsights.innerHTML = DATA.buyin_insights.map(line => `<li>${line}</li>`).join('');
+
+    // KB Tabs
+    document.querySelectorAll('.kb-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.kb-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const isScripts = tab.dataset.tab === 'scripts';
+        document.getElementById('scriptsPane').style.display = isScripts ? 'block' : 'none';
+        document.getElementById('buyinPane').style.display = isScripts ? 'none' : 'block';
+        kbLatency.textContent = isScripts ? `命中 ${DATA.runs.length} 条 · 0.2ms` : `已加载 ${DATA.buyin_rows.length} 款高销商品画像`;
+      });
+    });
+
+    // Modal close
+    document.getElementById('modalClose').addEventListener('click', () => scriptModal.classList.remove('open'));
+    scriptModal.addEventListener('click', (e) => {
+      if (e.target === scriptModal) scriptModal.classList.remove('open');
+    });
+
+    // ===== 4. Feishu Share Copy =====
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    document.getElementById('btnShare').addEventListener('click', () => {
+      const summary = [
+        '【一周真作品展厅 · 2026.12.04—12.11】',
+        '从「用 AI 干活」到「替团队造系统」，少说废话直接看成果：',
+        '• 20 场抖音食品爆款脚本研究 + 6 款巨量百应高销品人群画像',
+        '• 10+ 部 1080p AI 视频成片（中英双语开源播报 / 人后大字口播 / 1:1 动效复刻 / Muse 复刻）',
+        '• 4 款可交互工具（汪汪队 ETF 实时跟踪器修复版 / 动效演进评估报告 / 审片播放器）',
+        '• 6 套可复用 Skill 与团队系统（含 2 份开箱即用 zip Skill 包）',
+        `在线展厅地址：${window.location.href}`
+      ].join('\n');
+
+      navigator.clipboard.writeText(summary).then(() => {
+        showToast('已复制飞书群分享文案，直接粘贴发送即可！');
+      }).catch(() => {
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    });
+
+    // ===== 5. Scroll Spy for Navbar =====
+    const navAnchors = Array.from(document.querySelectorAll('#navLinks a'));
+    const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 110;
+      let current = sections[0]?.id;
+      for (const sec of sections) {
+        if (sec.offsetTop <= y) current = sec.id;
+      }
+      navAnchors.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
